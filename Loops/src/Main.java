@@ -52,7 +52,13 @@ public class Main {
         long task6 = 1;
         for (int i = 1; i <= n; i++) {
             task6 *= i;
+            //Alternative
+            if (i != n) {
+                System.out.print(i + "*");
+            } else {
+                System.out.print(i + " = ");
+            }
         }
-        System.out.println("Task6: " + n + "! = " + task6);
+        System.out.println(n + "! = " + task6);
     }
 }
