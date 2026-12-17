@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -44,7 +45,7 @@ public class Main {
         System.out.println("Min: " + min);
 
         //5) Arrayin elementlərini sondan əvvələ doğru çap et.
-        for (int i = arr.length-1; i > 0; i--) {
+        for (int i = arr.length-1; i >= 0; i--) {
             System.out.print(arr[i] + " ");
         }
 
@@ -62,6 +63,62 @@ public class Main {
             System.out.println("Index: " + index);
         } else {
             System.out.println("Tapılmadı");
+        }
+
+        //--------------------------------------------------------------------------
+
+        //1) Verilmiş array-i artan (ascending) və azalan (descending) qaydada sırala
+        System.out.println("--------------------------------------------------");
+        Arrays.sort(arr);
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println("");
+
+        for (int i = arr.length-1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+
+        //2) İki indeksdəki elementlərin yerini dəyişilməsi(Swap):
+        //İstifadəçidən 2 indeks al və həmin indekslərdəki qiymətlərin yerini dəyiş.
+        int [] arr2 = {3,6,7,2,12,23,8,17,9,34};
+        System.out.print("\nBirinci indexi daxil et: ");
+        int index1 = sc.nextInt();
+
+        System.out.print("İkinci indeki daxil et: ");
+        int index2 = sc.nextInt();
+
+        int oldArrItem = arr2[index1];
+        arr2[index1] = arr2[index2];
+        arr2[index2] = oldArrItem;
+
+        for (int i = 0; i < arr2.length; i++) {
+            System.out.print(arr2[i] + " ");
+        }
+
+        //3) Array-dən yalnız cüt ədədləri saxla, tək ədədləri sil.
+        int count = 0;
+        for (int i = 0; i < arr2.length; i++) {
+            if (arr2[i] % 2 == 0) {
+                count++;
+            }
+        }
+
+        int[] newArr = new int[count];
+        int index3 = 0;
+
+        for (int i = 0; i < arr2.length; i++) {
+            if (arr2[i] % 2 == 0) {
+                newArr[index3] = arr2[i];
+                index3++;
+            }
+        }
+
+        arr2 = newArr;
+
+        System.out.println("Cut ededler: ");
+        for (int i = 0; i < arr2.length; i++) {
+            System.out.print(arr2[i] + " ");
         }
     }
 }
