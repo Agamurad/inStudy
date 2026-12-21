@@ -120,5 +120,11 @@ public class Main {
         for (int i = 0; i < arr2.length; i++) {
             System.out.print(arr2[i] + " ");
         }
+
+        int a = 5;
+        int b = 6;
+        int oldA = a;
+        a = b;
+        b = oldA;
     }
 }
